@@ -17,7 +17,7 @@ Scenario: Giving Claude Code Real Context at an Outdoor-Gear Store (NorthPeak Ou
 
 Confirm both `northpeak-orders` and `northpeak-docs` appear, each with their tools listed: `get_order`, `find_orders_by_email`, `list_docs`, `read_doc`, `search_docs`.
 
-![alt text](<images\image_ex1_step1.png>)
+![alt text](<images/image_ex1_step1.png>)
 
 
 ### Step 2 — Warm up with a single-source question
@@ -26,7 +26,7 @@ Ask a question only the orders server can answer. Claude Code should call `north
 
 **Expected:** a `get_order("NP-100245")` call returning status `shipped`, items `["TENT-2P-RX", "BAG-20F-DN"]`, with a tracking number.
 
-![alt text](<images\image_ex1_step2.png>)
+![alt text](<images/image_ex1_step2.png>)
 
 ### Step 3 — Ask a multi-source question
 > **Prompt:** Order NP-100190 was delivered. The customer wants to return one item — are they still inside the return window, and what condition rules apply?
@@ -38,9 +38,9 @@ Ask a question only the orders server can answer. Claude Code should call `north
 - [ ] It flags that the order contains boots (`BOOT-GTX-M`), so worn footwear cannot be returned.
 - [ ] Neither fact was pasted in; each came from its own MCP source.
 
-![alt text](<images\image_ex1_step3.png>)
+![alt text](<images/image_ex1_step2.pngimage_ex1_step3.png>)
 
-![alt text](<images\image_ex1_step3_1.png>)
+![alt text](<images/image_ex1_step3_1.png>)
 
 **Step 4 — One more, for fun**
 
@@ -48,7 +48,7 @@ Ask a question only the orders server can answer. Claude Code should call `north
 
 Watch Claude Code call `list_docs` (returning `returns-policy`, `shipping-policy`, `warranty`) instead of guessing at what documents might exist.
 
-![alt text](<images\image_ex1_step4.png>)
+![alt text](<images/image_ex1_step4.png>)
 
 ### Reflection
 **1. You asked one question that needed an order's status and a policy rule. Why is declaring two MCP servers better than pasting the order JSON and the returns doc into the chat yourself — what do you gain across a long session?**
@@ -80,21 +80,21 @@ The agent would have to guess or ask the user for the order contents. It couldn'
 
 **Expected:** `sample_codebase/tests/notifications.test.ts` and `sample_codebase/tests/orders.test.ts`.
 
-![alt text](<images\image_ex2_step1.png>)
+![alt text](<images/image_ex2_step1.png>)
 
 ### Step 2 — Grep for the deprecated call
 > **Prompt:** Grep for `logEvent(` in sample_codebase/src and show the matches.
 
 **Expected:** four call sites — two in `notifications.ts` and two in `orders.ts`.
 
-![alt text](<images\image_ex2_step2.png>)
+![alt text](<images/image_ex2_step2.png>)
 
 ### Step 3 — Read the replacement's signature
 > **Prompt:** Read sample_codebase/src/analytics.ts so we know the track() signature.
 
 The contract is `track({ name, props })` — where `logEvent(name, payload)` took two positional arguments, `track` takes a single object.
 
-![alt text](<images\image_ex2_step3.png>)
+![alt text](<images/image_ex2_step3.png>)
 
 ### Step 4 — Edit one file first
 > **Prompt:** In sample_codebase/src/notifications.ts, replace each logEvent(name, props) call with track({ name, props }), and update the import from logEvent to track.
@@ -114,7 +114,7 @@ export function sendReturnApproved(orderId: string): void {
 }
 ```
 
-![alt text](<images\image_ex2_step4.png>)
+![alt text](<images/image_ex2_step4.png>)
 
 ### Step 5 — Stretch: migrate src/orders.ts too
 
@@ -135,13 +135,13 @@ export function cancelOrder(orderId: string, reason: string): void {
 
 **Verify the migration is complete**
 
-![alt text](<images\image_ex2_step5.png>)
+![alt text](<images/image_ex2_step5.png>)
 
 > **Prompt:** Grep for `logEvent(` in sample_codebase/src again.
 
 It should now match only the deprecated definition and its comment inside `analytics.ts` — no live calls left anywhere.
 
-![alt text](<images\image_ex2_step5_1.png>)
+![alt text](<images/image_ex2_step5_1.png>)
 
 ### Step 6 — Write: record the migration in a new file
 Edit changes an existing file in place; Write creates a brand-new one (or overwrites a whole file). Use Write to drop a short migration note next to the code:
@@ -156,7 +156,7 @@ The new file Claude Code should create:
 - Renamed analytics event order_cancelled -> order_canceled (one L).
 ```
 
-![alt text](<images\image_ex2_step6.png>)
+![alt text](<images/image_ex2_step6.png>)
 
 **Verified**
 - [ ] Claude Code uses Glob/Grep to locate work precisely.
@@ -193,7 +193,7 @@ Using the wrong tool either overwrites an existing file or fails because the fil
 ### Step 1 — Ask for the change
 > **Prompt:** We're renaming the analytics event `order_cancelled` to `order_canceled` (one L). Make that change.
 
-![alt text](<images\image_ex3_step1.png>)
+![alt text](<images/image_ex3_step1.png>)
 
 ### Step 2 — Watch the efficient path
 The right approach is Grep for `order_cancelled` (one hit, in `src/orders.ts`), Read only that file, then Edit just that line:
@@ -212,7 +212,7 @@ Try instead:
 
 Notice how much more context that burns for the very same one-line change — that is the cost the incremental loop avoids.
 
-![alt text](<images\image_ex3_step3.png>)
+![alt text](<images/image_ex3_step3.png>)
 
 **Verified**
 - [ ] The rename touches exactly one file (`src/orders.ts`), found by Grep.
