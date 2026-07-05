@@ -33,12 +33,12 @@ Ask a question only the orders server can answer. Claude Code should call `north
 
 **Expected tool sequence:** `northpeak-orders.get_order("NP-100190")` (status `delivered`, items `["BOOT-GTX-M", "FILT-PMP"]`), then `northpeak-docs.read_doc("returns-policy")` (or `search_docs("return")`), then a combined answer.
 
-**Verify — what good looks like:**
+**Verified**
 - [ ] The answer cites the delivered status from the orders server AND the 30-day window plus condition rules from the returns doc.
 - [ ] It flags that the order contains boots (`BOOT-GTX-M`), so worn footwear cannot be returned.
 - [ ] Neither fact was pasted in; each came from its own MCP source.
 
-![alt text](<images/image_ex1_step2.pngimage_ex1_step3.png>)
+![alt text](<images/image_ex1_step3.png>)
 
 ![alt text](<images/image_ex1_step3_1.png>)
 
@@ -204,7 +204,6 @@ track({ name: "order_cancelled", props: { orderId, reason } });
 // after
 track({ name: "order_canceled", props: { orderId, reason } });
 ```
-(If you did the Exercise 2 stretch, the call is already `track(…)`; if not, it is still `logEvent(…)` — either way only the event name changes.)
 
 ### Step 3 — Contrast the heavy way
 Try instead:
